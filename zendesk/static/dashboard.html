@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zendesk Dashboard</title>
+  <link rel="stylesheet" href="/static/dashboard.css?v=3">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Support analytics</p>
+      <h1>Zendesk Dashboard</h1>
+    </div>
+    <form id="filters" class="filters">
+      <label>
+        <span>Start</span>
+        <input type="date" name="start_date">
+      </label>
+      <label>
+        <span>End</span>
+        <input type="date" name="end_date">
+      </label>
+      <label>
+        <span>Channel</span>
+        <select name="channel">
+          <option value="">All</option>
+          <option value="whatsapp">WhatsApp</option>
+          <option value="email">Email</option>
+          <option value="native_messaging">Native messaging</option>
+          <option value="instagram_dm">Instagram DM</option>
+          <option value="sunshine_conversations_facebook_messenger">Messenger</option>
+          <option value="web">Web</option>
+        </select>
+      </label>
+      <label>
+        <span>Status</span>
+        <select name="status">
+          <option value="">All</option>
+          <option value="closed">Closed</option>
+          <option value="solved">Solved</option>
+          <option value="pending">Pending</option>
+          <option value="open">Open</option>
+        </select>
+      </label>
+      <button type="submit">Apply</button>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode">Dark</button>
+    </form>
+  </header>
+
+  <main>
+    <section class="action-grid" aria-label="Dashboard actions">
+      <div class="action-bar" aria-label="Export dashboard data">
+        <div>
+          <h2>Export</h2>
+          <span>Uses active filters</span>
+        </div>
+        <div class="export-actions">
+          <button class="export-button" type="button" data-export="csv">CSV</button>
+          <button class="export-button" type="button" data-export="excel">Excel</button>
+          <button class="export-button" type="button" data-export="json">JSON</button>
+          <button class="export-button full" type="button" data-export="conversations">Conversations</button>
+        </div>
+      </div>
+
+      <div class="action-bar" aria-label="Database sync">
+        <div>
+          <h2>Database sync</h2>
+          <span id="syncStatus">Checking local database...</span>
+        </div>
+        <div class="sync-actions">
+          <button class="sync-button primary" type="button" data-sync="incremental">Sync latest</button>
+          <button class="sync-button" type="button" data-sync="full">Full sync</button>
+          <button class="sync-button danger" type="button" data-sync="clear">Clear DB</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="kpis" aria-label="Key metrics">
+      <article class="metric">
+        <span>Total Tickets</span>
+        <strong id="totalTickets">-</strong>
+      </article>
+      <article class="metric">
+        <span>Avg Resolution</span>
+        <strong id="avgResolution">-</strong>
+      </article>
+      <article class="metric">
+        <span>CSAT</span>
+        <strong id="csat">-</strong>
+      </article>
+      <article class="metric">
+        <span>SLA Breach</span>
+        <strong id="slaBreach">-</strong>
+      </article>
+    </section>
+
+    <section class="grid">
+      <div class="panel wide">
+        <div class="panel-head">
+          <h2>Weekly Resolution</h2>
+          <span>hours</span>
+        </div>
+        <canvas id="weeklyChart" data-chart-height="220" height="220"></canvas>
+      </div>
+      <div class="panel wide">
+        <div class="panel-head">
+          <h2>Monthly Resolution</h2>
+          <span>hours</span>
+        </div>
+        <canvas id="monthlyChart" data-chart-height="220" height="220"></canvas>
+      </div>
+      <div class="panel half">
+        <div class="panel-head">
+          <h2>Ticket Status</h2>
+          <span>count</span>
+        </div>
+        <canvas id="statusChart" data-chart-height="220" height="220"></canvas>
+        <div id="statusBars" class="bars legacy-status-bars" hidden></div>
+      </div>
+      <div class="panel half">
+        <div class="panel-head">
+          <h2>Avg Resolution By Channel</h2>
+          <span>hours</span>
+        </div>
+        <canvas id="avgResolutionByChannelChart" data-chart-height="220" height="220"></canvas>
+      </div>
+      <div class="panel half">
+        <div class="panel-head">
+          <h2>Channels</h2>
+          <span>count</span>
+        </div>
+        <div class="pie-card">
+          <canvas id="channelChart" data-chart-height="220" height="220"></canvas>
+          <div id="channelTooltip" class="chart-tooltip" hidden></div>
+        </div>
+        <div id="channelLegend" class="pie-legend"></div>
+      </div>
+      <div class="panel half">
+        <div class="panel-head">
+          <h2>Channel By Status</h2>
+          <span>tickets</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead id="channelStatusHead"></thead>
+            <tbody id="channelStatusBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="panel full">
+        <div class="panel-head">
+          <h2>Group / Assignee By Status</h2>
+          <span>tickets</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead id="groupAssigneeStatusHead"></thead>
+            <tbody id="groupAssigneeStatusBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="error" class="error" hidden></div>
+  <script src="/static/dashboard.js?v=13"></script>
+</body>
+</html>
